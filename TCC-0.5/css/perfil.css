@@ -1,0 +1,269 @@
+/* ================================================================
+   REVESTE | TELA MEU PERFIL
+   (As duas versões antigas do arquivo foram unidas em uma só,
+   mantendo exatamente o visual que já aparecia na tela.)
+   ================================================================ */
+
+.pagina-perfil {
+  width: min(760px, calc(100% - 36px));
+  margin: 0 auto;
+  padding: 65px 0;
+}
+
+/* CARTÃO PRINCIPAL */
+.cartao-perfil {
+  width: 100%;
+  padding: 42px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8DF;
+  border-radius: 20px;
+  box-shadow: 0 12px 35px rgba(28, 38, 32, 0.07);
+}
+
+/* CABEÇALHO */
+.cabecalho-perfil {
+  margin-bottom: 30px;
+}
+
+.cabecalho-perfil h1 {
+  margin-top: 8px;
+  margin-bottom: 8px;
+  color: #1C2620;
+  font-size: 30px;
+  letter-spacing: -1px;
+}
+
+.cabecalho-perfil p {
+  margin-top: 8px;
+  color: #69756C;
+  line-height: 1.6;
+}
+
+/* FOTO DE PERFIL */
+.area-foto-perfil {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin: 30px 0;
+  padding: 15px 0 25px;
+}
+
+/* Círculo da foto */
+.foto-perfil {
+  position: relative;
+  width: 105px;
+  height: 105px;
+  min-width: 105px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 3px solid #E5EDDF;
+  border-radius: 50%;
+  background: #EEF4EA;
+}
+
+/* Imagem escolhida pelo usuário */
+.foto-perfil img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.foto-perfil img[hidden] {
+  display: none;
+}
+
+/* Avatar padrão (aparece quando não existe foto) */
+.foto-placeholder {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.foto-placeholder .usuario-cabeca {
+  position: absolute;
+  top: 19px;
+  left: 37px;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: #0E5C2F;
+}
+
+.foto-placeholder .usuario-corpo {
+  position: absolute;
+  bottom: 10px;
+  left: 22px;
+  width: 55px;
+  height: 30px;
+  border-radius: 30px 30px 12px 12px;
+  background: #0E5C2F;
+}
+
+.informacoes-foto h2 {
+  margin-bottom: 6px;
+  color: #1C2620;
+  font-size: 16px;
+}
+
+.informacoes-foto p {
+  margin: 5px 0 12px;
+  color: #69756C;
+  font-size: 13px;
+}
+
+.botao-foto {
+  display: inline-block;
+  padding: 10px 16px;
+  border: 1px solid #0E5C2F;
+  border-radius: 9px;
+  background: #FFFFFF;
+  color: #0E5C2F;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.botao-foto:hover {
+  background: #EEF4EA;
+}
+
+/* DIVISOR */
+.divisor-perfil {
+  height: 1px;
+  margin: 12px 0 28px;
+  background: #E2E8DF;
+}
+
+/* FORMULÁRIO */
+.formulario-perfil {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.formulario-perfil .grupo-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+}
+
+.formulario-perfil .rotulo-campo {
+  display: block;
+  color: #263B30;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.formulario-perfil .campo-texto {
+  display: block;
+  width: 100%;
+  height: 48px;
+  padding: 0 15px;
+  border: 1px solid #DCE5DC;
+  border-radius: 10px;
+  outline: none;
+  background: #FBFCFA;
+  color: #1C2620;
+  font-family: inherit;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.formulario-perfil .campo-texto:focus {
+  border-color: #0E5C2F;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(14, 92, 47, 0.09);
+}
+
+/* BOTÕES */
+.botoes-perfil {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.botao-salvar {
+  padding: 14px 23px;
+  border: none;
+  border-radius: 10px;
+  background: #0E5C2F;
+  color: #FFFFFF;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.botao-salvar:hover {
+  background: #0A4423;
+  transform: translateY(-2px);
+}
+
+.botao-cancelar {
+  padding: 13px 22px;
+  border: 1px solid #DCE5DC;
+  border-radius: 10px;
+  color: #55635A;
+  font-weight: 700;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.botao-cancelar:hover {
+  background: #EEF4EA;
+}
+
+/* AVISO */
+.aviso-perfil {
+  margin-top: 25px;
+  color: #849087;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* CELULAR */
+@media (max-width: 520px) {
+  .pagina-perfil {
+    padding: 35px 0;
+  }
+
+  .cartao-perfil {
+    padding: 25px 20px;
+  }
+
+  .area-foto-perfil {
+    gap: 15px;
+  }
+
+  .foto-perfil {
+    width: 85px;
+    height: 85px;
+    min-width: 85px;
+  }
+
+  .foto-placeholder .usuario-cabeca {
+    top: 13px;
+    left: 28px;
+  }
+
+  .foto-placeholder .usuario-corpo {
+    bottom: 8px;
+    left: 13px;
+  }
+
+  .botoes-perfil {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .botao-salvar,
+  .botao-cancelar {
+    text-align: center;
+  }
+}

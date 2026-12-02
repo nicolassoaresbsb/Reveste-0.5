@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F7F5EF">
+  <title>Cadastro de cliente | ReVeste</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/formulario.css">
+  <script src="js/senha.js" defer></script>
+</head>
+<body>
+  <header class="cabecalho-site">
+    <a href="index.html" class="marca-reveste">
+    <img
+        class="logo-horizontal"
+        src="img/logo.png"
+        alt="ReVeste"
+    >
+</a>
+    <nav class="navegacao-principal" aria-label="Navegação principal">
+      <a class="link-navegacao" href="index.html#brechos">Explorar brechós</a>
+      <a class="link-navegacao" href="index.html#como-funciona">Como funciona</a>
+      <div class="acoes-cabecalho">
+        <a href="tipo-conta.html" class="botao-cadastro" aria-current="page">Criar conta</a>
+        <a href="login.html" class="botao-entrar">Entrar</a>
+        <a href="login.html" class="icone-usuario" title="Minha conta">
+    <span class="usuario-cabeca"></span>
+    <span class="usuario-corpo"></span>
+</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="pagina-formulario">
+    <aside class="painel-lateral">
+      <img class="imagem-lateral" src="img/julio2.jpeg" alt="Roupas de segunda mão organizadas em cabides" loading="eager">
+      <div class="conteudo-painel-lateral">
+        <span class="etiqueta-painel">Para quem ama garimpar</span>
+        <h1>Dê espaço para novas histórias.</h1>
+        <p>Crie sua conta e descubra brechós que valorizam peças únicas e escolhas mais conscientes.</p>
+        <ul class="lista-beneficios">
+          <li>Encontre brechós da sua região</li>
+          <li>Descubra novos lugares para garimpar</li>
+          <li>Valorize a moda circular</li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- POST evita colocar senha e outros dados pessoais na barra de endereço. A rota do backend deve ser configurada ao integrar a API. -->
+    <form class="cartao-formulario" method="post">
+      <p class="etiqueta-formulario">Cadastro de cliente</p>
+      <h2 class="titulo-formulario">Crie sua conta</h2>
+      <p class="subtitulo-formulario">Preencha seus dados para começar.</p>
+
+      <div class="linha-campos">
+        <div class="grupo-campo">
+          <label class="rotulo-campo" for="firstname">Nome</label>
+          <input class="campo-texto" id="firstname" name="firstname" type="text" placeholder="Seu nome" autocomplete="given-name" required>
+        </div>
+        <div class="grupo-campo">
+          <label class="rotulo-campo" for="lastname">Sobrenome</label>
+          <input class="campo-texto" id="lastname" name="lastname" type="text" placeholder="Seu sobrenome" autocomplete="family-name" required>
+        </div>
+      </div>
+
+      <div class="grupo-campo">
+        <label class="rotulo-campo" for="email">E-mail</label>
+        <input class="campo-texto" id="email" name="email" type="email" placeholder="voce@exemplo.com" autocomplete="email" required>
+      </div>
+
+      <div class="grupo-campo">
+        <label class="rotulo-campo" for="senha">Senha</label>
+        <div class="campo-senha-envoltorio">
+          <input class="campo-texto" id="senha" name="senha" type="password" placeholder="Crie uma senha" autocomplete="new-password" required>
+          <button class="botao-mostrar-senha" type="button" data-alternar-senha aria-label="Mostrar senha" aria-pressed="false">Mostrar</button>
+        </div>
+      </div>
+
+      <button class="botao-enviar" type="submit">Criar conta de cliente</button>
+      <p class="links-formulario">Já tem uma conta? <a href="login.html">Entrar</a></p>
+    </form>
+  </main>
+
+  <footer class="rodape-site">
+    <div class="container-rodape">
+      <div><p class="marca-rodape">ReVeste</p><p class="texto-rodape">Moda circular, descoberta perto de você.</p></div>
+      <nav class="links-rodape" aria-label="Links do rodapé">
+        <a href="index.html#brechos">Explorar brechós</a>
+        <a href="login.html">Entrar</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,357 @@
+/* ================================================================
+   REVESTE | BASE VISUAL
+   Este arquivo guarda as regras que aparecem em TODAS as páginas.
+   Pense nele como a fundação da casa: cor, letra, cabeçalho e rodapé.
+   ================================================================ */
+
+/* 1) O navegador costuma colocar margens sozinho. Zeramos tudo para
+   que o espaçamento seja decidido pelo nosso próprio CSS. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* 2) Aqui ficam os nomes das cores. Assim, não precisamos decorar
+   códigos como #203A30: basta usar var(--verde-floresta). */
+:root {
+  --verde-floresta: #203A30;       /* verde escuro da marca */
+  --verde-pinho: #315846;          /* verde médio para botões e detalhes */
+  --verde-salvia: #819982;         /* verde suave para áreas de apoio */
+  --verde-agua: #E7EFE7;           /* verde bem clarinho para fundos */
+  --fundo-creme: #F7F5EF;          /* fundo principal, levemente quente */
+  --branco: #FFFFFF;
+  --texto-principal: #26362D;      /* texto escuro, fácil de ler */
+  --texto-secundario: #68766C;     /* texto de apoio */
+  --caramelo: #B77C50;             /* cor de destaque */
+  --borda-suave: #E3E8E1;
+  --sombra-cartao: 0 18px 45px rgba(32, 58, 48, 0.09);
+  --raio-cartao: 24px;
+  --raio-campo: 13px;
+  --largura-conteudo: 1180px;
+  --fonte-principal: 'Trebuchet MS', 'Segoe UI', Arial, sans-serif;
+}
+
+/* Fundo dos campos de digitacao (usado no painel do brecho). */
+:root {
+  --superficie-campo: #FBFCFA;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--fundo-creme);
+  color: var(--texto-principal);
+  font-family: var(--fonte-principal);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  flex: 1;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 3) CABEÇALHO: fica visível no topo quando a pessoa rola a página. */
+.cabecalho-site {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 12px max(22px, calc((100vw - var(--largura-conteudo)) / 2));
+  background: rgba(247, 245, 239, 0.94);
+  border-bottom: 1px solid rgba(32, 58, 48, 0.08);
+  box-shadow: 0 5px 24px rgba(32, 58, 48, 0.05);
+  backdrop-filter: blur(14px);
+}
+
+/* A marca (logo) fica alinhada, sem sublinhado e sem deformar.
+   A imagem img/logo.png já contém o símbolo e o nome ReVeste. */
+.marca-reveste {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  line-height: 0;
+}
+
+.logo-horizontal {
+  display: block;
+  width: 230px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.navegacao-principal {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+}
+
+.link-navegacao {
+  color: var(--texto-secundario);
+  font-size: 0.94rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.link-navegacao:hover {
+  color: var(--verde-pinho);
+}
+
+.acoes-cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Cadastro é o botão principal; entrar fica mais discreto ao lado. */
+.botao-cadastro,
+.botao-entrar {
+  min-height: 43px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 18px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 180ms ease, background 180ms ease, color 180ms ease;
+}
+
+.botao-cadastro {
+  background: var(--verde-floresta);
+  color: var(--branco);
+}
+
+.botao-cadastro:hover {
+  background: var(--verde-pinho);
+  transform: translateY(-2px);
+}
+
+.botao-entrar {
+  border-color: #C9D3C9;
+  color: var(--verde-floresta);
+}
+
+.botao-entrar:hover {
+  background: var(--verde-agua);
+  border-color: var(--verde-salvia);
+}
+
+/* 4) RODAPÉ: fecha o site com a marca e atalhos úteis. */
+.rodape-site {
+  background: var(--verde-floresta);
+  color: #EEF3ED;
+}
+
+.container-rodape {
+  width: min(var(--largura-conteudo), calc(100% - 48px));
+  margin: 0 auto;
+  padding: 34px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.marca-rodape {
+  color: var(--branco);
+  font-size: 1.12rem;
+  font-weight: 900;
+}
+
+.texto-rodape {
+  margin-top: 4px;
+  color: #D5E0D5;
+  font-size: 0.88rem;
+}
+
+.links-rodape {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.links-rodape a {
+  color: #EEF3ED;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.links-rodape a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* 5) O contorno ajuda quem navega usando a tecla TAB, sem mouse. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--caramelo);
+  outline-offset: 3px;
+}
+
+/* Em telas menores, escondemos os links do meio para o cabeçalho não
+   ficar espremido. Os botões de entrar/cadastrar continuam disponíveis. */
+@media (max-width: 760px) {
+  .cabecalho-site {
+    gap: 12px;
+    padding: 10px 18px;
+  }
+
+  .navegacao-principal {
+    gap: 14px;
+  }
+
+  .link-navegacao {
+    display: none;
+  }
+}
+
+@media (max-width: 440px) {
+  .acoes-cabecalho {
+    gap: 6px;
+  }
+
+  .botao-cadastro,
+  .botao-entrar {
+    min-height: 39px;
+    padding: 8px 11px;
+    font-size: 0.79rem;
+  }
+
+  .container-rodape {
+    width: calc(100% - 36px);
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+}
+
+/* Quem prefere menos movimento não recebe animações de rolagem. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Texto que explica um campo para leitores de tela sem ocupar espaço visual. */
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ================================================================
+   ÍCONE DE USUÁRIO
+   ================================================================ */
+
+.icone-usuario {
+  position: relative;
+
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border: 1.8px solid var(--verde-pinho);
+  border-radius: 50%;
+
+  background: var(--verde-agua);
+
+  text-decoration: none;
+
+  overflow: hidden;
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Cabeça do bonequinho */
+.usuario-cabeca {
+  position: absolute;
+
+  top: 8px;
+
+  width: 11px;
+  height: 11px;
+
+  border-radius: 50%;
+
+  background: var(--verde-floresta);
+}
+
+/* Corpo do bonequinho */
+.usuario-corpo {
+  position: absolute;
+
+  bottom: 6px;
+
+  width: 23px;
+  height: 13px;
+
+  border-radius: 14px 14px 7px 7px;
+
+  background: var(--verde-floresta);
+}
+
+/* Quando passar o mouse */
+.icone-usuario:hover {
+  background: var(--branco);
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 6px 16px rgba(32, 58, 48, 0.14);
+}
+
+/* Quando clicar */
+.icone-usuario:active {
+  transform: scale(0.94);
+}

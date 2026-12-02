@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F7F5EF">
+  <meta name="description" content="Encontre brechós da sua região e descubra novas possibilidades para a moda circular.">
+  <title>ReVeste | Encontre brechós perto de você</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/index.css">
+  <script src="js/vitrine.js" defer></script>
+</head>
+<body>
+  <!-- CABEÇALHO: a marca leva para o início e os links pulam para as seções. -->
+  <header class="cabecalho-site">
+    <!-- Mostra somente a imagem completa da marca. -->
+<a href="index.html" class="marca-reveste">
+    <img
+        class="logo-horizontal"
+        src="img/logo.png"
+        alt="ReVeste"
+    >
+</a>
+
+    <nav class="navegacao-principal" aria-label="Navegação principal">
+      <a class="link-navegacao" href="#brechos">Explorar brechós</a>
+      <a class="link-navegacao" href="#como-funciona">Como funciona</a>
+      <div class="acoes-cabecalho">
+        <a href="login.html" class="botao-entrar">Entrar</a>
+        <a href="tipo-conta.html" class="botao-cadastro">Criar conta</a>
+        <a href="login.html" class="icone-usuario" title="Minha conta">
+    <span class="usuario-cabeca"></span>
+    <span class="usuario-corpo"></span>
+</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ABERTURA: explica a proposta do ReVeste e oferece a busca logo de cara. -->
+    <section class="secao-apresentacao" aria-labelledby="titulo-principal">
+      <div class="conteudo-apresentacao">
+        <div class="texto-apresentacao">
+          <p class="etiqueta-editorial">Moda circular · descoberta local</p>
+          <h1 class="titulo-apresentacao" id="titulo-principal">
+            Seu próximo achado está mais perto do que <span>imagina.</span>
+          </h1>
+          <p class="texto-apresentacao-inicial">
+            Descubra brechós da sua região, encontre novos lugares para garimpar
+            e dê mais histórias às peças que já existem.
+          </p>
+
+          <!-- A busca filtra os cartões desta página. Ela não consulta o banco de dados. -->
+          <form class="formulario-busca" data-formulario-busca role="search" aria-label="Buscar brechós">
+            <span class="icone-busca" aria-hidden="true">⌕</span>
+            <label for="campo-busca" class="visualmente-oculto">Nome do brechó, bairro ou cidade</label>
+            <input
+              class="campo-busca"
+              id="campo-busca"
+              data-campo-busca
+              type="search"
+              placeholder="Busque por brechó, bairro ou cidade"
+              autocomplete="off"
+            >
+            <button class="botao-buscar" type="submit">Buscar</button>
+          </form>
+          <p class="texto-ajuda-busca">Experimente buscar pelo nome de um bairro ou cidade.</p>
+        </div>
+
+        <!-- Colagem feita com fotos que já estavam na pasta img do projeto. -->
+        <div class="colagem-fotos" aria-label="Fotografias de lojas e peças de brechó">
+          <div class="foto-principal-apresentacao">
+            <img src="img/julio.jpeg" alt="Araras com roupas selecionadas em um brechó" fetchpriority="high">
+          </div>
+          <div class="foto-secundaria-apresentacao">
+            <img src="img/vitor.jpeg" alt="Interior de um brechó com peças coloridas" loading="lazy">
+          </div>
+          <div class="selo-apresentacao">
+            <span>Garimpo com propósito</span>
+            Mais possibilidades, menos descarte.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LISTA DE LOJAS: filtros e cartões deixam a exploração mais prática. -->
+    <section class="secao-brechos" id="brechos" aria-labelledby="titulo-brechos">
+      <div class="cabecalho-secao-brechos">
+        <div>
+          <p class="etiqueta-editorial">Encontre seu próximo garimpo</p>
+          <h2 class="titulo-secao" id="titulo-brechos">Brechós para descobrir</h2>
+          <p class="subtitulo-secao">Explore os lugares cadastrados e encontre opções em diferentes regiões.</p>
+        </div>
+        <p class="quantidade-resultados" data-quantidade-resultados aria-live="polite">0 brechós encontrados</p>
+      </div>
+
+      <!-- Cada botão filtra por região. O primeiro mostra todos novamente.
+           Os botões de cada região são criados pelo js/vitrine.js a partir
+           dos brechós que o backend enviar. -->
+      <div class="filtros-localidade" data-filtros-localidade aria-label="Filtrar brechós por região">
+        <button class="botao-filtro" type="button" data-filtro-local="todos" aria-pressed="true">Todos</button>
+      </div>
+
+      <!-- Os cartões são criados pelo js/vitrine.js (função renderizarBrechos),
+           copiando o modelo logo abaixo para cada brechó que o backend enviar. -->
+      <div class="grade-brechos" data-grade-brechos></div>
+
+      <!-- MODELO DO CARTÃO: não aparece na tela. Mude o visual do cartão aqui
+           (e no css/index.css). Cada data-campo é preenchido pelo JavaScript. -->
+      <template id="modelo-cartao-brecho">
+        <article class="cartao-brecho" data-cartao-brecho>
+          <div class="imagem-cartao-brecho">
+            <img data-campo="imagem" alt="" loading="lazy">
+            <span class="distancia-brecho" data-campo="distancia" hidden></span>
+          </div>
+          <div class="conteudo-cartao-brecho">
+            <h3 class="nome-brecho" data-campo="nome"></h3>
+            <p class="endereco-brecho"><span class="icone-informacao" aria-hidden="true">⌖</span><span data-campo="endereco"></span></p>
+            <div class="linha-cartao"></div>
+            <p class="horario-brecho"><span class="icone-informacao" aria-hidden="true">◷</span><span data-campo="horario"></span></p>
+          </div>
+        </article>
+      </template>
+
+      <!-- Aparece quando não há nenhum cartão visível (busca sem resultado ou lista vazia). -->
+      <div class="estado-vazio" data-estado-vazio hidden aria-live="polite">
+        <h3>Nenhum brechó encontrado por aqui</h3>
+        <p>Tente outro nome ou escolha uma região diferente.</p>
+        <button class="botao-limpar-busca" type="button" data-limpar-busca>Limpar busca e filtros</button>
+      </div>
+    </section>
+
+    <!-- Explicação rápida para quem está conhecendo a plataforma. -->
+    <section class="secao-como-funciona" id="como-funciona" aria-labelledby="titulo-como-funciona">
+      <div class="conteudo-como-funciona">
+        <p class="etiqueta-editorial titulo-centralizado">Simples de usar</p>
+        <h2 class="titulo-secao titulo-centralizado" id="titulo-como-funciona">Seu garimpo começa aqui</h2>
+        <p class="texto-centralizado">O ReVeste aproxima quem quer encontrar brechós de quem tem um espaço cheio de boas descobertas.</p>
+
+        <div class="grade-etapas">
+          <article class="cartao-etapa">
+            <span class="numero-etapa">01</span>
+            <h3>Escolha uma região</h3>
+            <p>Pesquise pelo nome do brechó, bairro ou cidade para encontrar opções na vitrine.</p>
+          </article>
+          <article class="cartao-etapa">
+            <span class="numero-etapa">02</span>
+            <h3>Conheça os brechós</h3>
+            <p>Confira as informações disponíveis, como endereço e horário de funcionamento.</p>
+          </article>
+          <article class="cartao-etapa">
+            <span class="numero-etapa">03</span>
+            <h3>Descubra novas peças</h3>
+            <p>Visite os espaços, conheça o que eles oferecem e dê uma nova chance às roupas.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Convite para o outro público da plataforma: quem tem um brechó. -->
+    <section class="secao-convite-brecho" aria-labelledby="titulo-convite-brecho">
+      <div>
+        <h2 id="titulo-convite-brecho">Tem um brechó? Faça parte do ReVeste.</h2>
+        <p>Mostre seu espaço para pessoas que procuram novas formas de consumir moda.</p>
+      </div>
+      <a class="botao-convite-brecho" href="cadastro-brecho.html">Cadastrar meu brechó</a>
+    </section>
+  </main>
+
+  <!-- Rodapé compartilhado com atalhos para as partes principais. -->
+  <footer class="rodape-site">
+    <div class="container-rodape">
+      <div>
+        <p class="marca-rodape">ReVeste</p>
+        <p class="texto-rodape">Moda circular, descoberta perto de você.</p>
+      </div>
+      <nav class="links-rodape" aria-label="Links do rodapé">
+        <a href="#brechos">Explorar brechós</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="tipo-conta.html">Criar conta</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

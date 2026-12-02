@@ -1,0 +1,87 @@
+REVESTE - TCC-0.5 - GUIA RAPIDO
+===============================
+
+Esta versao e so o FRONT-END, limpo e preparado para receber o backend.
+Nenhum dado de exemplo ficou na tela: brechos, comentarios reais e
+fotos virao do servidor.
+
+1. COMO ABRIR
+- Extraia o ZIP e entre na pasta TCC-0.5.
+- Abra index.html no navegador.
+- A vitrine de brechos aparece vazia ("0 brechos encontrados") ate o
+  backend enviar os dados.
+
+2. ESTRUTURA
+  index.html ............ pagina inicial (busca + vitrine de brechos)
+  login.html ............ entrar
+  tipo-conta.html ....... escolha entre cliente e brecho
+  cadastro-usuario.html . cadastro de cliente
+  cadastro-brecho.html .. cadastro de brecho
+  perfil.html ........... meu perfil (nome, e-mail, foto)
+  painel-brecho.html .... painel do dono do brecho
+
+  css/base.css .......... cores, cabecalho, rodape (todas as paginas)
+  css/index.css ......... pagina inicial e cartoes de brecho
+  css/formulario.css .... login e cadastros
+  css/tipo-conta.css .... escolha do tipo de conta
+  css/perfil.css ........ tela de perfil
+  css/painel-brecho.css . painel do brecho
+
+  js/vitrine.js ......... index: desenha os brechos, filtros e busca
+  js/senha.js ........... login/cadastros: mostrar/ocultar senha
+  js/perfil.js .......... perfil: previa da foto
+  js/painel-brecho.js ... painel: horarios, galeria e leitura dos dados
+
+3. ONDE MUDAR AS CORES
+- css/base.css, bloco :root (--verde-floresta, --verde-pinho, etc.).
+- Obs.: css/perfil.css usa verdes proprios em hexadecimal (#0E5C2F)
+  e nao as variaveis do :root.
+
+4. COMO LIGAR O BACKEND
+
+4.1 Formularios (login, cadastros, perfil)
+- Todos usam method="post". Falta definir o atributo action com a rota
+  real e conferir os nomes dos campos (atributo name de cada input).
+- Nomes atuais: login (email, senha); cliente (firstname, lastname,
+  email, senha); brecho (nome-brecho, endereco, horario-brecho, email,
+  senha); perfil (nome, email, foto).
+
+4.2 Vitrine de brechos (index.html)
+- O backend entrega uma lista e chama:
+      ReVeste.renderizarBrechos(lista)
+- Formato de cada item (detalhado no topo de js/vitrine.js):
+      { id, nome, endereco, localidade, horario, imagem, distancia }
+  "imagem" e "distancia" sao opcionais.
+- Os botoes de filtro por regiao sao criados sozinhos a partir do
+  campo "localidade".
+- O visual do cartao fica no <template id="modelo-cartao-brecho">
+  do index.html (e em css/index.css). A busca e o filtro funcionam
+  sobre os cartoes que estiverem na tela.
+- Procure por "TODO BACKEND" em js/vitrine.js: la tem um exemplo de
+  fetch para colocar a rota real.
+
+4.3 Painel do brecho (painel-brecho.html)
+- ReVeste.coletarDadosPainel() devolve tudo o que esta na tela:
+  campos de texto, 7 dias de horario (dia, aberto, abertura,
+  fechamento) e as fotos novas (objetos File).
+- ReVeste.preencherPainel(dados) preenche a tela com dados salvos
+  (mesmo formato). Fotos ja salvas ainda precisam ser exibidas na
+  galeria (TODO BACKEND em js/painel-brecho.js).
+- O botao "Salvar alteracoes" confere os horarios e hoje so mostra um
+  aviso: troque o alert pelo envio ao servidor.
+- A secao 04 (Avaliacoes) e um aviso "EM BREVE" com um comentario
+  ilustrativo. Troque pelo carregamento real quando existir.
+
+5. O QUE FOI LIMPO NESTA VERSAO (0.3 -> 0.5)
+- Removidos os 6 brechos pre-prontos (o layout virou o template).
+- Removido o tema escuro (nao existia botao para ativar).
+- Removido CSS sem uso: .marca-icone, .botao-tema e, no painel,
+  resumo, boas-vindas, configuracoes e interruptores.
+- css/perfil.css estava duplicado em dois blocos: unificado.
+- js/interacoes.js dividido por pagina (vitrine, senha).
+- Script que estava dentro do perfil.html foi para js/perfil.js.
+- Painel: removido o rascunho em localStorage e corrigido o erro de
+  JavaScript que travava a galeria (o codigo procurava elementos que
+  nao existiam: totalFotos, mostrarBrecho, receberContato).
+- Removidas 6 imagens sem uso em img/ (Ana, Carlos, Carlos2, Nicolas,
+  ruan, ruan2). Continuam no ZIP antigo, se precisar.

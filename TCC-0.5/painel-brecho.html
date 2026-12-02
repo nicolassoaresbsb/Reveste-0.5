@@ -1,0 +1,434 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Painel do Brechó | ReVeste</title>
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/painel-brecho.css">
+
+    <script src="js/painel-brecho.js" defer></script>
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="cabecalho-site">
+
+        <a href="index.html" class="marca-reveste">
+            <img src="img/logo.png" alt="ReVeste" class="logo-horizontal">
+        </a>
+
+        <nav class="navegacao-principal">
+
+            <a href="index.html#brechos" class="link-navegacao">
+                Explorar brechós
+            </a>
+
+            <a href="index.html#como-funciona" class="link-navegacao">
+                Como funciona
+            </a>
+
+            <div class="acoes-cabecalho">
+
+                <a href="perfil.html" class="icone-usuario" title="Minha conta">
+                    <span class="usuario-cabeca"></span>
+                    <span class="usuario-corpo"></span>
+                </a>
+
+                <a href="index.html" class="botao-entrar">
+                    Sair do painel
+                </a>
+
+            </div>
+
+        </nav>
+    </header>
+
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="painel-brecho">
+
+
+        <!-- INFORMAÇÕES DO BRECHÓ -->
+        <section class="secao-painel">
+
+            <div class="titulo-secao-painel">
+                <div>
+                    <span class="numero-secao">01</span>
+                    <h2>Informações do brechó</h2>
+                    <p>Apresente seu espaço para os clientes.</p>
+                </div>
+            </div>
+
+            <div class="cartao-painel">
+
+                <div class="grade-campos">
+
+                    <div class="campo-painel campo-largo">
+                        <label for="nomeBrecho">Nome do brechó</label>
+
+                        <input
+                            type="text"
+                            id="nomeBrecho"
+                            name="nomeBrecho"
+                            placeholder="Ex.: Garimpo da Vila"
+                        >
+                    </div>
+
+                    <div class="campo-painel campo-largo">
+                        <label for="descricaoBrecho">Descrição</label>
+
+                        <textarea
+                            id="descricaoBrecho"
+                            name="descricaoBrecho"
+                            rows="4"
+                            maxlength="500"
+                            placeholder="Conte um pouco sobre seu brechó, seu estilo e o que os clientes encontram por aqui..."
+                        ></textarea>
+
+                        <small>Máximo de 500 caracteres.</small>
+                    </div>
+
+                    <div class="campo-painel campo-largo">
+                        <label for="enderecoBrecho">Endereço completo</label>
+
+                        <input
+                            type="text"
+                            id="enderecoBrecho"
+                            name="enderecoBrecho"
+                            placeholder="Rua, número, bairro e cidade"
+                        >
+                    </div>
+
+                    <div class="campo-painel">
+                        <label for="telefoneBrecho">Telefone / WhatsApp</label>
+
+                        <input
+                            type="tel"
+                            id="telefoneBrecho"
+                            name="telefoneBrecho"
+                            placeholder="(61) 99999-9999"
+                        >
+                    </div>
+
+                    <div class="campo-painel">
+                        <label for="instagramBrecho">Instagram</label>
+
+                        <input
+                            type="text"
+                            id="instagramBrecho"
+                            name="instagramBrecho"
+                            placeholder="@seubrecho"
+                        >
+                    </div>
+
+                    <div class="campo-painel">
+                        <label for="categoriaBrecho">Categoria principal</label>
+
+                        <select id="categoriaBrecho" name="categoriaBrecho">
+                            <option value="">Selecione uma categoria</option>
+                            <option>Moda feminina</option>
+                            <option>Moda masculina</option>
+                            <option>Moda infantil</option>
+                            <option>Moda unissex</option>
+                            <option>Vintage e retrô</option>
+                            <option>Variedades</option>
+                        </select>
+                    </div>
+
+                    <div class="campo-painel">
+                        <label for="faixaPreco">Faixa de preço</label>
+
+                        <select id="faixaPreco" name="faixaPreco">
+                            <option value="">Selecione</option>
+                            <option>Até R$ 30</option>
+                            <option>R$ 30 a R$ 70</option>
+                            <option>R$ 70 a R$ 150</option>
+                            <option>Acima de R$ 150</option>
+                        </select>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- HORÁRIOS -->
+        <section class="secao-painel">
+
+            <div class="titulo-secao-painel">
+                <div>
+                    <span class="numero-secao">02</span>
+                    <h2>Horários de funcionamento</h2>
+                    <p>Escolha os dias e horários em que seu brechó funciona.</p>
+                </div>
+            </div>
+
+            <div class="cartao-painel">
+
+                <div class="aviso-horarios">
+                    <span>ⓘ</span>
+                    Você pode definir horários diferentes para cada dia.
+                </div>
+
+                <div class="tabela-horarios">
+
+                    <div class="linha-horario linha-horario-titulo">
+                        <span>Dia</span>
+                        <span>Funcionamento</span>
+                        <span>Abre</span>
+                        <span>Fecha</span>
+                    </div>
+
+                    <!-- SEGUNDA -->
+                    <div class="linha-horario" data-dia="segunda">
+                        <label class="dia-semana">
+                            <input type="checkbox" class="dia-aberto" checked>
+                            <span>Segunda-feira</span>
+                        </label>
+
+                        <span class="texto-status">Aberto</span>
+
+                        <input type="time" class="horario-abertura" value="09:00">
+                        <input type="time" class="horario-fechamento" value="18:00">
+                    </div>
+
+                    <!-- TERÇA -->
+                    <div class="linha-horario" data-dia="terca">
+                        <label class="dia-semana">
+                            <input type="checkbox" class="dia-aberto" checked>
+                            <span>Terça-feira</span>
+                        </label>
+
+                        <span class="texto-status">Aberto</span>
+
+                        <input type="time" class="horario-abertura" value="09:00">
+                        <input type="time" class="horario-fechamento" value="18:00">
+                    </div>
+
+                    <!-- QUARTA -->
+                    <div class="linha-horario" data-dia="quarta">
+                        <label class="dia-semana">
+                            <input type="checkbox" class="dia-aberto" checked>
+                            <span>Quarta-feira</span>
+                        </label>
+
+                        <span class="texto-status">Aberto</span>
+
+                        <input type="time" class="horario-abertura" value="09:00">
+                        <input type="time" class="horario-fechamento" value="18:00">
+                    </div>
+
+                    <!-- QUINTA -->
+                    <div class="linha-horario" data-dia="quinta">
+                        <label class="dia-semana">
+                            <input type="checkbox" class="dia-aberto" checked>
+                            <span>Quinta-feira</span>
+                        </label>
+
+                        <span class="texto-status">Aberto</span>
+
+                        <input type="time" class="horario-abertura" value="09:00">
+                        <input type="time" class="horario-fechamento" value="18:00">
+                    </div>
+
+                    <!-- SEXTA -->
+                    <div class="linha-horario" data-dia="sexta">
+                        <label class="dia-semana">
+                            <input type="checkbox" class="dia-aberto" checked>
+                            <span>Sexta-feira</span>
+                        </label>
+
+                        <span class="texto-status">Aberto</span>
+
+                        <input type="time" class="horario-abertura" value="09:00">
+                        <input type="time" class="horario-fechamento" value="18:00">
+                    </div>
+
+                    <!-- SÁBADO -->
+                    <div class="linha-horario" data-dia="sabado">
+                        <label class="dia-semana">
+                            <input type="checkbox" class="dia-aberto" checked>
+                            <span>Sábado</span>
+                        </label>
+
+                        <span class="texto-status">Aberto</span>
+
+                        <input type="time" class="horario-abertura" value="09:00">
+                        <input type="time" class="horario-fechamento" value="14:00">
+                    </div>
+
+                    <!-- DOMINGO -->
+                    <div class="linha-horario" data-dia="domingo">
+                        <label class="dia-semana">
+                            <input type="checkbox" class="dia-aberto">
+                            <span>Domingo</span>
+                        </label>
+
+                        <span class="texto-status">Fechado</span>
+
+                        <input type="time" class="horario-abertura" disabled>
+                        <input type="time" class="horario-fechamento" disabled>
+                    </div>
+
+                </div>
+
+                <p class="nota-horarios">
+                    Desmarque o dia para indicar que o brechó não funciona.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- GALERIA -->
+        <section class="secao-painel">
+
+            <div class="titulo-secao-painel">
+                <div>
+                    <span class="numero-secao">03</span>
+                    <h2>Fotos do estabelecimento</h2>
+                    <p>Mostre o ambiente, a fachada e os espaços do seu brechó.</p>
+                </div>
+            </div>
+
+            <div class="cartao-painel">
+
+                <label for="fotosBrecho" class="area-upload">
+
+                    <div class="icone-upload">↑</div>
+
+                    <strong>Adicionar fotos do brechó</strong>
+
+                    <span>
+                        Clique aqui para selecionar imagens do seu estabelecimento.
+                    </span>
+
+                    <small>JPG, PNG ou WEBP · Máximo de 8 fotos</small>
+
+                </label>
+
+                <input
+                    type="file"
+                    id="fotosBrecho"
+                    accept="image/jpeg,image/png,image/webp"
+                    multiple
+                    hidden
+                >
+
+                <div id="galeriaFotos" class="galeria-fotos">
+
+                    <div class="galeria-vazia" id="galeriaVazia">
+                        Suas fotos aparecerão aqui.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- COMENTÁRIOS -->
+        <section class="secao-painel">
+
+            <div class="titulo-secao-painel">
+                <div>
+                    <span class="numero-secao">04</span>
+                    <h2>Avaliações e comentários</h2>
+                    <p>Espaço preparado para acompanhar a opinião dos clientes.</p>
+                </div>
+
+                <span class="selo-futuro">EM BREVE</span>
+            </div>
+
+            <div class="cartao-painel comentarios-futuros">
+
+                <div class="icone-comentarios">
+                    <span>✦</span>
+                </div>
+
+                <h3>Seus clientes terão voz por aqui!</h3>
+
+                <p>
+                    Em breve, você poderá visualizar as avaliações,
+                    notas e comentários publicados pelos clientes
+                    sobre o seu brechó.
+                </p>
+
+                <div class="comentario-exemplo">
+
+                    <div class="comentario-topo">
+                        <strong>Exemplo de avaliação</strong>
+                        <span>★★★★★</span>
+                    </div>
+
+                    <p>
+                        "Adorei conhecer o espaço! Muito organizado
+                        e com peças incríveis."
+                    </p>
+
+                    <small>Comentário ilustrativo — não é uma avaliação real.</small>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- AÇÕES -->
+        <section class="acoes-painel">
+
+            <p>
+                Lembre-se de salvar suas alterações antes de sair.
+            </p>
+
+            <div class="botoes-painel">
+
+                <a href="index.html" class="botao-descartar">
+                    Cancelar
+                </a>
+
+                <button type="button" id="botaoSalvar" class="botao-salvar-painel">
+                    Salvar alterações
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+    <footer class="rodape-site">
+
+        <div class="container-rodape">
+
+            <div>
+                <p class="marca-rodape">ReVeste</p>
+                <p class="texto-rodape">
+                    Moda circular, descoberta perto de você.
+                </p>
+            </div>
+
+            <nav class="links-rodape">
+                <a href="index.html#brechos">Explorar brechós</a>
+                <a href="index.html">Página inicial</a>
+            </nav>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

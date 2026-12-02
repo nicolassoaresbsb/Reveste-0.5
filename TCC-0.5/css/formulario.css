@@ -1,0 +1,312 @@
+/* ================================================================
+   REVESTE | LOGIN E CADASTROS
+   Campos simples, rótulos claros e um cartão que funciona no celular.
+   ================================================================ */
+
+.pagina-formulario {
+  width: min(1120px, calc(100% - 48px));
+  min-height: 680px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(390px, 0.88fr);
+  align-items: center;
+  gap: clamp(30px, 6vw, 76px);
+  margin: 0 auto;
+  padding: 58px 0;
+}
+
+/* Painel com foto: dá identidade à página sem competir com o formulário. */
+.painel-lateral {
+  position: relative;
+  min-height: 570px;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--verde-floresta);
+  box-shadow: var(--sombra-cartao);
+  isolation: isolate;
+}
+
+/* Foto do painel lateral: cobre todo o painel. */
+.imagem-lateral {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.painel-lateral-brecho .imagem-lateral {
+  object-position: center 10%;
+}
+
+.painel-lateral::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(21, 43, 33, 0.03) 20%, rgba(21, 43, 33, 0.9) 100%);
+}
+
+.conteudo-painel-lateral {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: clamp(25px, 4vw, 42px);
+  color: var(--branco);
+}
+
+.etiqueta-painel {
+  display: inline-block;
+  margin-bottom: 13px;
+  padding: 6px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.13);
+  color: #F3F6F1;
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+}
+
+.conteudo-painel-lateral h1 {
+  max-width: 470px;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  letter-spacing: -1.6px;
+  line-height: 1.08;
+}
+
+.conteudo-painel-lateral p {
+  max-width: 440px;
+  margin-top: 13px;
+  color: #E2EBE1;
+  line-height: 1.75;
+}
+
+.lista-beneficios {
+  display: grid;
+  gap: 9px;
+  margin-top: 21px;
+  list-style: none;
+}
+
+.lista-beneficios li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: #F2F6F1;
+  font-size: 0.91rem;
+}
+
+.lista-beneficios li::before {
+  content: '✓';
+  color: #D5E6D1;
+  font-weight: 900;
+}
+
+/* Cartão branco destaca os campos e mantém o conteúdo fácil de localizar. */
+.cartao-formulario {
+  width: 100%;
+  padding: clamp(26px, 4vw, 40px);
+  border: 1px solid var(--borda-suave);
+  border-radius: 25px;
+  background: var(--branco);
+  box-shadow: var(--sombra-cartao);
+}
+
+.etiqueta-formulario {
+  margin-bottom: 12px;
+}
+
+.titulo-formulario {
+  color: var(--verde-floresta);
+  font-size: clamp(1.8rem, 3.5vw, 2.35rem);
+  letter-spacing: -1px;
+  line-height: 1.15;
+}
+
+.subtitulo-formulario {
+  margin-top: 9px;
+  color: var(--texto-secundario);
+  font-size: 0.96rem;
+}
+
+/* Os campos têm rótulo sempre visível: não dependemos de placeholder
+   para explicar o que a pessoa precisa preencher. */
+.grupo-campo {
+  min-width: 0;
+  margin-top: 19px;
+}
+
+.rotulo-campo {
+  display: block;
+  margin-bottom: 7px;
+  color: #435448;
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.campo-texto {
+  width: 100%;
+  min-height: 51px;
+  padding: 12px 14px;
+  border: 1px solid #DCE4DB;
+  border-radius: var(--raio-campo);
+  background: #FBFCFA;
+  color: var(--texto-principal);
+  font-size: 0.97rem;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.campo-texto::placeholder {
+  color: #9AA49B;
+}
+
+.campo-texto:focus {
+  border-color: var(--verde-pinho);
+  outline: 0;
+  background: var(--branco);
+  box-shadow: 0 0 0 4px rgba(49, 88, 70, 0.11);
+}
+
+/* Campo e botão de mostrar senha ficam lado a lado sem alterar o valor. */
+.campo-senha-envoltorio {
+  position: relative;
+}
+
+.campo-senha-envoltorio .campo-texto {
+  padding-right: 88px;
+}
+
+.botao-mostrar-senha {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--verde-pinho);
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 900;
+  transform: translateY(-50%);
+}
+
+.botao-mostrar-senha:hover {
+  background: var(--verde-agua);
+}
+
+.linha-campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.botao-enviar {
+  width: 100%;
+  min-height: 53px;
+  margin-top: 25px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 13px;
+  background: var(--verde-floresta);
+  color: var(--branco);
+  cursor: pointer;
+  font-size: 0.98rem;
+  font-weight: 900;
+  transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.botao-enviar:hover {
+  background: var(--verde-pinho);
+  box-shadow: 0 8px 18px rgba(32, 58, 48, 0.15);
+  transform: translateY(-2px);
+}
+
+.links-formulario {
+  margin-top: 21px;
+  color: var(--texto-secundario);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.links-formulario a {
+  color: var(--verde-pinho);
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.links-formulario a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 850px) {
+  .pagina-formulario {
+    width: min(560px, calc(100% - 36px));
+    min-height: auto;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 35px 0 48px;
+  }
+
+  .painel-lateral {
+    min-height: 310px;
+  }
+
+  .conteudo-painel-lateral {
+    padding: 25px;
+  }
+
+  .conteudo-painel-lateral h1 {
+    max-width: 450px;
+    font-size: 2.15rem;
+  }
+
+  .lista-beneficios {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 14px;
+  }
+}
+
+@media (max-width: 520px) {
+  .pagina-formulario {
+    width: calc(100% - 28px);
+    padding: 24px 0 36px;
+  }
+
+  .painel-lateral {
+    min-height: 285px;
+    border-radius: 21px;
+  }
+
+  .conteudo-painel-lateral h1 {
+    font-size: 1.85rem;
+  }
+
+  .conteudo-painel-lateral p {
+    font-size: 0.9rem;
+  }
+
+  .lista-beneficios {
+    grid-template-columns: 1fr;
+    gap: 5px;
+    margin-top: 13px;
+  }
+
+  .cartao-formulario {
+    padding: 25px 20px;
+    border-radius: 21px;
+  }
+}
+
+@media (max-width: 370px) {
+  .linha-campos {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

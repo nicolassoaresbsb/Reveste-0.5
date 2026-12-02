@@ -1,0 +1,146 @@
+/* ================================================================
+   REVESTE | ESCOLHA DO TIPO DE CONTA
+   Dois caminhos claros: entrar como cliente ou cadastrar um brechó.
+   ================================================================ */
+
+.secao-escolha-conta {
+  width: min(1050px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: clamp(52px, 7vw, 82px) 0 88px;
+  text-align: center;
+}
+
+.etiqueta-escolha {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: var(--verde-pinho);
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.titulo-escolha-conta {
+  color: var(--verde-floresta);
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  letter-spacing: -1.2px;
+  line-height: 1.14;
+}
+
+.subtitulo-escolha {
+  max-width: 570px;
+  margin: 12px auto 38px;
+  color: var(--texto-secundario);
+}
+
+.grade-tipos-conta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.link-tipo-conta {
+  display: block;
+  height: 100%;
+  border-radius: var(--raio-cartao);
+  color: inherit;
+  text-decoration: none;
+}
+
+.cartao-tipo-conta {
+  height: 100%;
+  min-height: 330px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 34px 30px 30px;
+  border: 1px solid var(--borda-suave);
+  border-radius: var(--raio-cartao);
+  background: var(--branco);
+  box-shadow: 0 8px 28px rgba(32, 58, 48, 0.06);
+  transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.link-tipo-conta:hover .cartao-tipo-conta,
+.link-tipo-conta:focus-visible .cartao-tipo-conta {
+  border-color: #B8CBB8;
+  box-shadow: var(--sombra-cartao);
+  transform: translateY(-5px);
+}
+
+.icone-tipo-conta {
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 20px;
+  border-radius: 24px;
+  background: var(--verde-agua);
+  font-size: 2.25rem;
+}
+
+.cartao-tipo-conta h2 {
+  color: var(--verde-floresta);
+  font-size: 1.35rem;
+}
+
+.cartao-tipo-conta p {
+  max-width: 310px;
+  margin: 10px 0 24px;
+  color: var(--texto-secundario);
+  font-size: 0.95rem;
+}
+
+.botao-tipo-conta {
+  min-height: 45px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: auto;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--verde-floresta);
+  color: var(--branco);
+  font-size: 0.9rem;
+  font-weight: 900;
+  transition: background 180ms ease;
+}
+
+.link-tipo-conta:hover .botao-tipo-conta {
+  background: var(--verde-pinho);
+}
+
+.texto-entrar-conta {
+  margin-top: 30px;
+  color: var(--texto-secundario);
+}
+
+.texto-entrar-conta a {
+  color: var(--verde-pinho);
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.texto-entrar-conta a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 680px) {
+  .secao-escolha-conta {
+    width: calc(100% - 36px);
+    padding: 42px 0 58px;
+  }
+
+  .grade-tipos-conta {
+    grid-template-columns: 1fr;
+    max-width: 440px;
+  }
+
+  .cartao-tipo-conta {
+    min-height: 300px;
+    padding: 28px 23px;
+  }
+}
